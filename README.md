@@ -53,7 +53,13 @@ The interface is built on the house design system, copied into `public/css/token
 - `npm run build:server && npm run test:e2e` drives the built server in a real browser, on a throwaway profile: splash, theme, errors, headers and CSP, 320px width, a real video, find, highlights and playback. It needs network access to YouTube. `E2E_SHOTS=<dir>` saves screenshots.
 - `npm run typecheck` runs the TypeScript compiler without emitting anything.
 
-CI runs the type check and `npm test`. It does not run the build or the browser test.
+`npm run check` does a clean install, then runs `npm test` and the type check, stopping at the first failure. It does not run the build or the browser test.
+
+Checks run on your machine, not on GitHub. After cloning, switch on the pre-push hook, which type-checks before each push:
+
+```
+git config core.hooksPath .githooks
+```
 
 ## URLs
 

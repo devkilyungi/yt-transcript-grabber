@@ -1,0 +1,9 @@
+#!/bin/sh
+# Type-check before every push, so a broken import or a wrong type can't reach main. There is no lint here.
+# The tests are left to `npm run check` to keep pushes quick. Switched on once per clone: git config core.hooksPath .githooks
+set -e
+cd "$(git rev-parse --show-toplevel)"
+command -v npm >/dev/null 2>&1 || { [ -s "$HOME/.nvm/nvm.sh" ] && . "$HOME/.nvm/nvm.sh"; }
+command -v npm >/dev/null 2>&1 || { echo 'pre-push: npm not found, so the checks could not run. Install Node 22.18 or newer.' >&2; exit 1; }
+[ -d node_modules ] || { echo 'pre-push: dependencies are missing. Run npm ci, then push again.' >&2; exit 1; }
+echo 'pre-push: type check' && npm run --silent typecheck

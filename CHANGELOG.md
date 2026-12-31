@@ -50,8 +50,8 @@ Rebuilt on the house design system, as a desktop app.
 
 ## Known gaps
 
-- ESLint isn't installed, so CI doesn't lint.
-- CI runs neither the build nor the browser test.
+- ESLint isn't installed, so `npm run check` doesn't lint.
+- `npm run check` runs neither the build nor the browser test.
 - VoiceOver and Lighthouse runs haven't been done.
 - The 320px check covers the landing page only.
 - The kit hides a placeholder on focus, so the autofocused landing box shows none.
